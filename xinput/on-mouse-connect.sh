@@ -5,9 +5,14 @@
 
 sleep 3  # wait for X to register the input device
 
-USER=erik
+USER=$(loginctl list-sessions --no-legend | awk '$5 ~ /tty[0-9]+/ && $6 == "active" {print $3; exit}')
+if [ -z "$USER" ]; then
+    logger "natural-scroll: no active graphical session found"
+    exit 1
+fi
+HOME_DIR=$(getent passwd "$USER" | cut -d: -f6)
 DISPLAY=:0
-XAUTHORITY=/home/$USER/.Xauthority
+XAUTHORITY=$HOME_DIR/.Xauthority
 export DISPLAY XAUTHORITY
 
 run_as_user() {

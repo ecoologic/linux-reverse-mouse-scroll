@@ -43,7 +43,7 @@ EndSection
 
 #### Installation Steps (manual, requires sudo)
 ```bash
-sudo cp /home/erik/Dropbox/Personal/laptop/90-natural-scrolling.conf /etc/X11/xorg.conf.d/
+sudo cp <repo>/90-natural-scrolling.conf /etc/X11/xorg.conf.d/
 ```
 Then log out and back in.
 
@@ -53,7 +53,7 @@ Then log out and back in.
 - [x] `90-natural-scrolling.conf` created in repo
 
 **Manual:**
-- [ ] Install: `sudo cp /home/erik/Dropbox/Personal/laptop/90-natural-scrolling.conf /etc/X11/xorg.conf.d/`
+- [ ] Install: `sudo cp <repo>/90-natural-scrolling.conf /etc/X11/xorg.conf.d/`
 - [ ] File exists at `/etc/X11/xorg.conf.d/90-natural-scrolling.conf`
 - [ ] Log out and back in
 - [ ] After logout/login, run `xinput list-props <mouse-id>` and confirm `libinput Natural Scrolling Enabled` is `1` for both mice — without running any script
